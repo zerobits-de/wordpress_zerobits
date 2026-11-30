@@ -188,6 +188,12 @@ jobs:
           got=$(curl -s -o /dev/null -w '%{http_code}' -H 'Accept-Language: de' $B/blog/)
           [ "$got" = "200" ] || { echo "FAIL /blog/ must not negotiate: $got"; exit 1; }
           echo "ok  only the homepage negotiates"
+          # Mail goes through the SMTP server of wp-config.php: locally the mail catcher.
+          sent=$(docker compose exec -T wordpress wp --allow-root --path=/var/www/html eval 'echo wp_mail( "test@example.com", "Smoke test", "Smoke test" ) ? "sent" : "failed";')
+          [ "$sent" = "sent" ] || { echo "FAIL wp_mail: $sent"; exit 1; }
+          caught=$(curl -s http://localhost:8027/api/v1/messages)
+          [[ "$caught" == *'"Subject":"Smoke test"'* ]] || { echo "FAIL mail not caught: $caught"; exit 1; }
+          echo "ok  mail sent through SMTP and caught"
           # The former overview pages are sections now.
           redirect /services/ '/#services'
           redirect /de/services/ '/de/#services'

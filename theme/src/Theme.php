@@ -13,6 +13,7 @@ use ZB\Theme\Functions\Assets;
 use ZB\Theme\Functions\BlogLanguage;
 use ZB\Theme\Functions\CallbackRequests;
 use ZB\Theme\Functions\Context;
+use ZB\Theme\Functions\Mail;
 use ZB\Theme\Functions\Router;
 use ZB\Theme\Functions\Security;
 use ZB\Theme\Functions\Seo;
@@ -61,6 +62,7 @@ final class Theme {
 		TwigExtensions::class,
 		Seo::class,
 		Security::class,
+		Mail::class,
 		CallbackRequests::class,
 	);
 
