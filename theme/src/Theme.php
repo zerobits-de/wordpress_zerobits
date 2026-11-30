@@ -11,6 +11,7 @@ namespace ZB\Theme;
 
 use ZB\Theme\Functions\Assets;
 use ZB\Theme\Functions\BlogLanguage;
+use ZB\Theme\Functions\CallbackRequests;
 use ZB\Theme\Functions\Context;
 use ZB\Theme\Functions\Mail;
 use ZB\Theme\Functions\Router;
@@ -62,6 +63,7 @@ final class Theme {
 		Seo::class,
 		Security::class,
 		Mail::class,
+		CallbackRequests::class,
 	);
 
 	/**

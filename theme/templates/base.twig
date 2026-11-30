@@ -32,7 +32,15 @@
   {% endblock %}
 
   {% if chat %}
-    {% include 'components/chat-hint.twig' with { position: chat.position, text: t.chat.hint, close_label: t.chat.close } only %}
+    {% include 'components/chat-hint.twig' with {
+      position: chat.position,
+      text: contact_card ? contact_card.title : t.chat.hint,
+      close_label: t.chat.close,
+      card: contact_card ? 'contact-card' : ''
+    } only %}
+    {% if contact_card %}
+      {% include 'components/contact-card.twig' with { card: contact_card, texts: t.contact_card, position: chat.position, external_label: t.external } only %}
+    {% endif %}
   {% endif %}
 
   {{ function('wp_footer') }}

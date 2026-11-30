@@ -21,6 +21,8 @@
   --color-linkedin: #0077b5;
   --color-github: #333;
   --color-whatsapp: #25d366;
+  --color-error: #b3261e;
+  --color-field-border: #767676;                              /* 4.5:1 on white: form fields */
   /* Greyscale gradient over the background photo of "Why choose us" */
   --gradient-photo: linear-gradient(180deg, rgba(17, 17, 17, 0.92) 0%, rgba(51, 51, 51, 0.72) 50%, rgba(17, 17, 17, 0.92) 100%);
 

@@ -144,6 +144,24 @@ jobs:
           check $B/de/services/cloud/ 200 'id="odoo"'
           check $B/portfolio/foo-kaz/ 200 'class="project project--page'
           check $B/de/portfolio/linguu/ 200 'hreflang="en" href="http://localhost:8093/portfolio/linguu/"'
+          # The contact card with the callback form: service and project pages only.
+          check $B/services/automation/ 200 'data-contact-card'
+          check $B/de/portfolio/linguu/ 200 'data-contact-form'
+          home=$(curl -s $B/)
+          [[ "$home" != *"data-contact-card"* ]] || { echo "FAIL / must not have the contact card"; exit 1; }
+          echo "ok  no contact card on the homepage"
+          callback() {
+            local got
+            got=$(curl -s -o /dev/null -w '%{http_code}' "${@:2}" "$B/wp-json/zb/v1/callback")
+            [ "$got" = "$1" ] || { echo "FAIL callback request (${*:2}): HTTP $got"; exit 1; }
+            echo "ok  callback request (${*:2}) -> $1"
+          }
+          callback 200 --form-string 'phone=+49 261 000000' --form-string 'time=morning' --form-string "page=$B/services/automation/"
+          callback 400 --form-string 'phone=call me'
+          callback 404
+          stored=$(docker compose exec -T wordpress wp --allow-root --path=/var/www/html post list --post_type=zb_callback --format=count)
+          [ "$stored" = "1" ] || { echo "FAIL stored callback requests: $stored"; exit 1; }
+          echo "ok  one callback request stored"
           check $B/blog/            200 'class="section blog-list'
           check $B/de/blog/         200 'lang="de-DE"'
           check $B/about-us/        200 'class="timeline"'

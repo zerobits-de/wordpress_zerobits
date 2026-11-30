@@ -19,8 +19,9 @@ Twig  templates/{home,service,project,about,blog,single,legal,page,404}.twig ext
       views/partials  header (navigation, language switch), footer
       views/sections  hero, about, blog-teaser, services, portfolio, pricing, team, contact,
                       service-rows, tools
-      views/components button, chips, dual-title, service-card, image, lang-switch, logo, navigation,
-                      lines (generated background), post-card, slider, social-links
+      views/components button, chat-hint, chips, contact-card, dual-title, service-card, image,
+                      lang-switch, logo, navigation, lines (generated background), post-card, slider,
+                      social-links
 ```
 
 ## Content model
@@ -55,18 +56,20 @@ Articles of the former site start with their own `<h1>` and a copy of the featur
 | `Assets` | ordered CSS files, deferred `main.js`, font preload, favicon, chat settings |
 | `BlogLanguage` | `zb_language` taxonomy, default term, one language per article |
 | `Router` | rewrite rules (flushed automatically when they change), main query, redirects, controller choice, post permalinks |
-| `Context` | `t`, `brand`, `navigation`, `languages` (switch), `legal_links`, `request` |
+| `Context` | `t`, `brand`, `navigation`, `languages` (switch), `legal_links`, `request`, `contact_card` (service and project pages) |
 | `TwigExtensions` | `asset()`, `icon()`, `fill` filter for `{n}` placeholders |
 | `Seo` | `<html lang>`, titles, description, canonical, hreflang, Open Graph, Organization JSON-LD |
 | `Security` | removes generator and emoji script, disables XML-RPC, generic login errors |
 | `Mail` | sends the mail of WordPress through the SMTP server named in `wp-config.php` (`ZB_SMTP_*`), unchanged without them |
+| `CallbackRequests` | REST route `zb/v1/callback` for the form of the contact card: stores a request as a private `zb_callback` post (wp-admin, administrators only), sends it by e-mail, deletes it after 90 days; trap field and a limit per hour and IP address |
 
 ## Front end
 
 Plain CSS (`assets/css/`, tokens in `tokens.css`) and a single small `main.js`: navigation toggle,
 header shadow, sliders and the article carousel (scroll-snap tracks that also work without
 JavaScript), the map (loaded from Google only after a click), keeping the scroll
-position when switching language, remembering the language chosen in the switch, and the chat widget. Fonts are self-hosted and there are no CDN
+position when switching language, remembering the language chosen in the switch, the chat widget
+and the contact card (the callback form is the only form of the site and needs JavaScript). Fonts are self-hosted and there are no CDN
 requests (`bin/validate-theme.sh` checks this). Breakpoints: 24em, 40em, 48em, 64em. Icons are SVG
 files in `assets/images/icons/`, inlined with `icon('name')`.
 

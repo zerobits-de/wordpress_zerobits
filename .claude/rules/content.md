@@ -32,7 +32,7 @@ Both language files have exactly the same keys. Change a text in both files.
 Top-level keys: `meta` (title and description of the homepage), `nav`, `hero`, `about`, `story`
 (the about us page), `blog`,
 `services`, `tools`, `portfolio`, `pricing`, `team`, `contact`, `odoo`, `footer`, `legal`,
-`not_found`.
+`not_found`, `chat`, `contact_card`.
 
 ## Lists (services, features, technologies, projects, pricing)
 
@@ -112,6 +112,14 @@ services, `nav.references` for the projects, `nav.blog`, `nav.contact`).
 widget is configured in `chat` (`url`, `token`, `position` of a Chatwoot instance); remove `chat` to
 switch it off. It is described in the privacy policy (`content/legal/*/privacy.html`). The note
 beside the chat button, shown on reaching the team section, is the text `chat.hint`.
+
+On the page of a service or a project the note reads `contact_card.titles.service` or
+`contact_card.titles.project` and opens the contact card: chat (`contact_card.chat`), a callback
+request (`contact_card.callback`, the form and its messages under `contact_card.form`) and the
+booking link (`contact_card.booking`, `site.json` › `contact.booking_url`). Callback requests are
+sent to `site.json` › `contact.email` and listed in wp-admin › Callback requests, where they are
+deleted after 90 days. This period is named in the privacy policy ("Callback request"): change it
+there and in `Functions\CallbackRequests::RETENTION_DAYS` together.
 
 ## Blog articles
 

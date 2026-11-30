@@ -1,0 +1,84 @@
+{#
+  Contact card beside the chat button, on the pages of a service or a project: three ways
+  to get in touch (chat, callback request, booking a call). Hidden until main.js shows it:
+  on phones after a tap on the chat note (components/chat-hint.twig), from 48em instead of
+  the note. "Request a callback" swaps the options for a short form, which main.js posts to
+  card.endpoint (Functions\CallbackRequests); the field "website" is a trap for bots.
+  Params: card (Functions\Context::contact_card()), texts (t.contact_card),
+          position ("left" | "right"), external_label
+#}
+<aside class="contact-card contact-card--{{ position == 'right' ? 'right' : 'left' }}" id="contact-card" aria-labelledby="contact-card-title" data-contact-card hidden>
+  <button class="contact-card__close" type="button" data-contact-close>
+    {{ icon('close') }}
+    <span class="sr-only">{{ texts.close|e }}</span>
+  </button>
+
+  <div class="contact-card__view" data-contact-view="options">
+    <h2 class="contact-card__title" id="contact-card-title" tabindex="-1" data-contact-focus>{{ card.title|e }}</h2>
+    <ul class="contact-card__options">
+      <li>
+        <button class="contact-card__option" type="button" data-contact-chat>
+          <span>{{ texts.chat|e }}</span>
+          {{ icon('chevron-right') }}
+        </button>
+      </li>
+      <li>
+        <button class="contact-card__option" type="button" data-contact-callback>
+          <span>{{ texts.callback|e }}</span>
+          {{ icon('chevron-right') }}
+        </button>
+      </li>
+      {% if card.booking_url %}
+        <li>
+          <a class="contact-card__option" href="{{ card.booking_url|esc_url }}" target="_blank" rel="noopener">
+            <span>{{ texts.booking|e }} <span class="sr-only">({{ external_label|e }})</span></span>
+            {{ icon('external') }}
+          </a>
+        </li>
+      {% endif %}
+    </ul>
+  </div>
+
+  <div class="contact-card__view" data-contact-view="form" hidden>
+    <button class="contact-card__back" type="button" data-contact-back>{{ icon('arrow-left') }} <span>{{ texts.back|e }}</span></button>
+    <h2 class="contact-card__title">{{ texts.form.title|e }}</h2>
+    <form class="contact-card__form" action="{{ card.endpoint|esc_url }}" method="post" novalidate data-contact-form>
+      <input type="hidden" name="lang" value="{{ card.lang|e('html_attr') }}">
+      <p class="contact-card__field">
+        <label for="contact-card-phone">{{ texts.form.phone|e }}</label>
+        <input id="contact-card-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required aria-describedby="contact-card-error" data-contact-focus>
+      </p>
+      <p class="contact-card__field">
+        <label for="contact-card-name">{{ texts.form.name|e }}</label>
+        <input id="contact-card-name" name="name" type="text" autocomplete="name" maxlength="80">
+      </p>
+      <fieldset class="contact-card__times">
+        <legend>{{ texts.form.time|e }}</legend>
+        {% for key, label in texts.form.times %}
+          <label class="contact-card__time">
+            <input type="radio" name="time" value="{{ key|e('html_attr') }}"{% if loop.last %} checked{% endif %}>
+            <span>{{ label|e }}</span>
+          </label>
+        {% endfor %}
+      </fieldset>
+      <p class="contact-card__trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></p>
+      <p class="contact-card__error" id="contact-card-error" role="alert" data-contact-error
+         data-invalid="{{ texts.form.invalid|e('html_attr') }}" data-failed="{{ texts.form.error|e('html_attr') }}" hidden></p>
+      <button class="btn contact-card__submit" type="submit">{{ texts.form.submit|e }}</button>
+      <p class="contact-card__note">
+        {{ texts.form.privacy|e }}
+        <a href="{{ card.privacy_url|esc_url }}">{{ texts.form.privacy_link|e }}</a>
+      </p>
+      {% if card.whatsapp_url %}
+        <p class="contact-card__note">
+          <a href="{{ card.whatsapp_url|esc_url }}" target="_blank" rel="noopener">{{ texts.form.whatsapp|e }} <span class="sr-only">({{ external_label|e }})</span></a>
+        </p>
+      {% endif %}
+    </form>
+  </div>
+
+  <div class="contact-card__view" data-contact-view="done" hidden>
+    <h2 class="contact-card__title" tabindex="-1" data-contact-focus>{{ texts.form.done_title|e }}</h2>
+    <p class="contact-card__text">{{ texts.form.done|e }}</p>
+  </div>
+</aside>

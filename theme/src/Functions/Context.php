@@ -29,6 +29,8 @@ use ZB\Theme\Routing\Urls;
  * - languages   [{code, name, short, url, current}] for the language switch
  * - legal_links [{title, url}]
  * - chat        {url, token, position, locale}, empty when the chat widget is off
+ * - contact_card {title, lang, endpoint, booking_url, privacy_url, whatsapp_url} on service and
+ *                project pages, empty elsewhere and when the chat widget is off
  * - body_classes  route-based classes
  */
 final class Context implements Registrable {
@@ -64,6 +66,7 @@ final class Context implements Registrable {
 		$context['languages']    = $this->languages( $request );
 		$context['legal_links']  = $this->legal_links( $lang );
 		$context['chat']         = Assets::chat();
+		$context['contact_card'] = $this->contact_card( $lang, $request->route, $context['chat'], $context['brand'] );
 		$context['body_classes'] = 'route-' . $request->route . ' lang-' . $lang;
 
 		return $context;
@@ -106,6 +109,37 @@ final class Context implements Registrable {
 			'address'       => trim( Store::get( $site, 'contact.street' ) . ', ' . Store::get( $site, 'contact.postal_code' ) . ' ' . Store::get( $site, 'contact.city' ), ', ' ),
 			'social'        => $social,
 			'source_url'    => (string) Store::get( $site, 'brand.source_url' ),
+		);
+	}
+
+	/**
+	 * Contact card beside the chat button (views/components/contact-card.twig): on
+	 * the page of a service or a project the chat note opens it instead of the chat.
+	 *
+	 * @param string                $lang  Language code.
+	 * @param string                $route Current route.
+	 * @param array<string, string> $chat  Chat settings, empty when the widget is off.
+	 * @param array<string, mixed>  $brand Brand and contact data.
+	 * @return array<string, string>
+	 */
+	private function contact_card( string $lang, string $route, array $chat, array $brand ): array {
+		if ( array() === $chat || ! in_array( $route, array( Request::SERVICE, Request::PROJECT ), true ) ) {
+			return array();
+		}
+
+		$whatsapp = (string) $brand['whatsapp_url'];
+
+		if ( '' !== $whatsapp ) {
+			$whatsapp = add_query_arg( 'text', rawurlencode( Store::text( $lang, 'contact_card.form.whatsapp_text' ) ), $whatsapp );
+		}
+
+		return array(
+			'title'        => Store::text( $lang, 'contact_card.titles.' . $route ),
+			'lang'         => $lang,
+			'endpoint'     => Urls::callback_endpoint(),
+			'booking_url'  => (string) $brand['booking_url'],
+			'privacy_url'  => Urls::legal( $lang, 'privacy' ),
+			'whatsapp_url' => $whatsapp,
 		);
 	}
 
