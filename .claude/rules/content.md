@@ -117,7 +117,8 @@ On the page of a service or a project the note reads `contact_card.titles.servic
 `contact_card.titles.project` and opens the contact card: chat (`contact_card.chat`), a callback
 request (`contact_card.callback`, the form and its messages under `contact_card.form`) and the
 booking link (`contact_card.booking`, `site.json` › `contact.booking_url`). Callback requests are
-sent to `site.json` › `contact.email` and listed in wp-admin › Callback requests, where they are
+sent to the administration email address (wp-admin › Settings › General, not the public
+`contact.email`) and listed in wp-admin › Callback requests, where they are
 deleted after 90 days. This period is named in the privacy policy ("Callback request"): change it
 there and in `Functions\CallbackRequests::RETENTION_DAYS` together.
 

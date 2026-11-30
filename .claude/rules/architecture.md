@@ -61,7 +61,7 @@ Articles of the former site start with their own `<h1>` and a copy of the featur
 | `Seo` | `<html lang>`, titles, description, canonical, hreflang, Open Graph, Organization JSON-LD |
 | `Security` | removes generator and emoji script, disables XML-RPC, generic login errors |
 | `Mail` | sends the mail of WordPress through the SMTP server named in `wp-config.php` (`ZB_SMTP_*`), unchanged without them |
-| `CallbackRequests` | REST route `zb/v1/callback` for the form of the contact card: stores a request as a private `zb_callback` post (wp-admin, administrators only), sends it by e-mail, deletes it after 90 days; trap field and a limit per hour and IP address |
+| `CallbackRequests` | REST route `zb/v1/callback` for the form of the contact card: stores a request as a private `zb_callback` post (wp-admin, administrators only), sends it by e-mail to the administration email address, deletes it after 90 days; trap field and a limit per hour and IP address |
 
 ## Front end
 

@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace ZB\Theme\Functions;
 
-use ZB\Theme\Content\Store;
 use ZB\Theme\I18n\Languages;
 use ZB\Theme\Registrable;
 use WP_Error;
@@ -24,7 +23,7 @@ use WP_REST_Response;
  *
  * - stored as a post of the private type `zb_callback` (wp-admin › Callback requests,
  *   administrators only, read and delete only), so it survives a mail problem, and
- * - sent by e-mail to the contact address of content/site.json.
+ * - sent by e-mail to the administration email address (wp-admin › Settings › General).
  *
  * Protection against misuse without a third-party service: a hidden field that
  * only bots fill in, and a limit of requests per hour and IP address (stored as
@@ -354,17 +353,12 @@ final class CallbackRequests implements Registrable {
 	}
 
 	/**
-	 * Send the request to the contact address of content/site.json.
+	 * Send the request to the administration email address of WordPress
+	 * (wp-admin › Settings › General), not to the public contact address.
 	 *
 	 * @param array{phone: string, name: string, time: string, lang: string, page: string} $data Request.
 	 */
 	private function notify( array $data ): void {
-		$recipient = sanitize_email( (string) Store::get( Store::site(), 'contact.email' ) );
-
-		if ( '' === $recipient ) {
-			$recipient = (string) get_option( 'admin_email' );
-		}
-
 		$lines = array(
 			__( 'Phone number', 'zb-theme' ) . ': ' . $data['phone'],
 			__( 'Name', 'zb-theme' ) . ': ' . ( '' !== $data['name'] ? $data['name'] : '-' ),
@@ -376,7 +370,7 @@ final class CallbackRequests implements Registrable {
 		);
 
 		wp_mail(
-			$recipient,
+			(string) get_option( 'admin_email' ),
 			/* translators: %s: phone number */
 			sprintf( __( 'Callback request: %s', 'zb-theme' ), $data['phone'] ),
 			implode( "\n", $lines )
