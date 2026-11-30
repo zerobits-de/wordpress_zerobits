@@ -108,6 +108,28 @@ existing articles with their language), deactivate and delete the plugins listed
 the Elementor pages that are no longer used. Leftover pages cannot shadow the new URLs, because the
 theme's rewrite rules come first.
 
+## Mail
+
+WordPress sends its mail with PHP `mail()` unless `wp-config.php` on the server names an SMTP
+server. The theme (`Functions\Mail`) reads these constants; they belong on the server only, never
+in the repository:
+
+```php
+define( 'ZB_SMTP_HOST', 'smtp.example.com' );    // required, switches SMTP on
+define( 'ZB_SMTP_PORT', 587 );                   // default 587
+define( 'ZB_SMTP_SECURE', 'tls' );               // 'tls' (STARTTLS, default), 'ssl' or '' for none
+define( 'ZB_SMTP_USER', 'user' );                // with a user the theme logs in
+define( 'ZB_SMTP_PASSWORD', 'secret' );
+define( 'ZB_SMTP_FROM', 'website@example.com' ); // sender address; most servers accept only their own
+define( 'ZB_SMTP_FROM_NAME', 'Zerobits' );       // sender name, default: the site title
+```
+
+Put them above the line `/* That's all, stop editing! */`. Test on the server with
+`wp eval 'var_dump( wp_mail( "you@example.com", "Test", "Test" ) );'`.
+
+Locally the stack sets them to its mail catcher: every mail WordPress sends is shown at
+<http://localhost:8027> and nothing leaves the machine.
+
 ## Updates
 
 Updates are deployed by publishing a release (see above). By hand, a package can be sent the same

@@ -59,6 +59,7 @@ Articles of the former site start with their own `<h1>` and a copy of the featur
 | `TwigExtensions` | `asset()`, `icon()`, `fill` filter for `{n}` placeholders |
 | `Seo` | `<html lang>`, titles, description, canonical, hreflang, Open Graph, Organization JSON-LD |
 | `Security` | removes generator and emoji script, disables XML-RPC, generic login errors |
+| `Mail` | sends the mail of WordPress through the SMTP server named in `wp-config.php` (`ZB_SMTP_*`), unchanged without them |
 
 ## Front end
 

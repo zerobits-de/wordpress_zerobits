@@ -18,6 +18,7 @@ make install     # install WordPress, activate the theme, import the blog articl
 
 The site runs at <http://localhost:8093> (German at `/de/`), the admin at `/wp-admin/`
 (`admin` / `admin`).
+Mail sent by WordPress is caught locally and shown at <http://localhost:8027>.
 
 ## Development
 
