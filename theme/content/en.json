@@ -609,5 +609,36 @@
   "chat": {
     "hint": "Got a question? Chat with us.",
     "close": "Close chat note"
+  },
+  "contact_card": {
+    "titles": {
+      "service": "Questions about this service?",
+      "project": "Planning something similar?"
+    },
+    "chat": "Chat with us",
+    "callback": "Request a callback",
+    "booking": "Schedule a call",
+    "close": "Close",
+    "back": "Back",
+    "form": {
+      "title": "We'll call you back",
+      "phone": "Phone number",
+      "name": "Name (optional)",
+      "time": "When suits you?",
+      "times": {
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "any": "Any time"
+      },
+      "submit": "Request callback",
+      "privacy": "We use your details only for this call.",
+      "privacy_link": "Privacy policy",
+      "whatsapp": "or via WhatsApp",
+      "whatsapp_text": "Hello, please call me back.",
+      "invalid": "Please enter a valid phone number.",
+      "error": "That did not work. Please try again or call us.",
+      "done_title": "Thank you",
+      "done": "We'll call you back as soon as we can."
+    }
   }
 }

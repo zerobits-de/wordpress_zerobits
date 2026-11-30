@@ -6,8 +6,9 @@
  *  3. Map: loaded from Google only after a click
  *  4. Language switch remembers the chosen language and keeps the scroll position on
  *     pages that exist in both languages
- *  5. Chat widget (window.zbChat, set by Functions\Assets from content/site.json) and the
- *     note beside its button, shown on reaching the team section
+ *  5. Chat widget (window.zbChat, set by Functions\Assets from content/site.json), the
+ *     note beside its button, shown on reaching the team section, and on the pages of a
+ *     service or a project the contact card with the callback form
  *  6. Services on the homepage: shows the illustration of the service in view
  *  7. Navigation: marks the link of the section in view
  *
@@ -240,8 +241,13 @@
     // Note beside the chat button, shown once the visitor reaches the team section
     // and the chat button is there. Opening the chat or the cross dismisses it for
     // the rest of the session.
+    //
+    // On the pages of a service or a project the note comes with the contact card
+    // (chat, callback request, booking a call). On phones a tap on the note opens
+    // the card; from 48em the card is shown in place of the note.
     var hint = doc.querySelector('[data-chat-hint]');
     var hintTrigger = doc.querySelector('[data-chat-hint-trigger]');
+    var card = doc.querySelector('[data-contact-card]');
     var hintKey = 'zb-chat-hint';
     var hintDone = false;
     try { hintDone = window.sessionStorage.getItem(hintKey) === '1'; } catch (e) { /* storage blocked */ }
@@ -249,14 +255,42 @@
     if (hint && hintTrigger && !hintDone && 'IntersectionObserver' in window) {
       var chatReady = false;
       var hintReached = false;
+      var hintShown = false;
+      var hintOpen = hint.querySelector('[data-chat-hint-open]');
+      var wide = window.matchMedia('(min-width: 48em)');
 
-      var showHint = function () {
-        if (chatReady && hintReached && !hintDone) { hint.hidden = false; }
+      var rememberHint = function () {
+        hintDone = true;
+        try { window.sessionStorage.setItem(hintKey, '1'); } catch (e) { /* storage blocked */ }
       };
       var dismissHint = function () {
-        hintDone = true;
+        rememberHint();
         hint.hidden = true;
-        try { window.sessionStorage.setItem(hintKey, '1'); } catch (e) { /* storage blocked */ }
+        if (card) { card.hidden = true; }
+      };
+      var openChat = function () {
+        dismissHint();
+        if (window.$chatwoot) { window.$chatwoot.toggle('open'); }
+      };
+      // One view of the card at a time: "options", "form" or "done".
+      var showView = function (name, focus) {
+        each(card.querySelectorAll('[data-contact-view]'), function (view) {
+          view.hidden = view.getAttribute('data-contact-view') !== name;
+        });
+        var target = focus && card.querySelector('[data-contact-view="' + name + '"] [data-contact-focus]');
+        if (target) { target.focus(); }
+      };
+      var openCard = function (focus) {
+        hint.hidden = true;
+        card.hidden = false;
+        hintOpen.setAttribute('aria-expanded', 'true');
+        showView('options', focus);
+      };
+      var showHint = function () {
+        if (!chatReady || !hintReached || hintDone || hintShown) { return; }
+        hintShown = true;
+        // Shown unasked, so the focus stays where the visitor is.
+        if (card && wide.matches) { openCard(false); } else { hint.hidden = false; }
       };
 
       var hintObserver = new IntersectionObserver(function (entries) {
@@ -274,10 +308,60 @@
         if (event.target.closest && event.target.closest('.woot-widget-bubble')) { dismissHint(); }
       });
       hint.querySelector('[data-chat-hint-close]').addEventListener('click', dismissHint);
-      hint.querySelector('[data-chat-hint-open]').addEventListener('click', function () {
-        dismissHint();
-        if (window.$chatwoot) { window.$chatwoot.toggle('open'); }
+      hintOpen.addEventListener('click', function () {
+        if (card) { openCard(true); } else { openChat(); }
       });
+
+      if (card) {
+        var form = card.querySelector('[data-contact-form]');
+        var phone = form.elements.phone;
+        var error = card.querySelector('[data-contact-error]');
+        var submit = form.querySelector('[type="submit"]');
+
+        var showError = function (kind) {
+          error.textContent = kind ? error.getAttribute('data-' + kind) : '';
+          error.hidden = !kind;
+          if (kind === 'invalid') { phone.setAttribute('aria-invalid', 'true'); } else { phone.removeAttribute('aria-invalid'); }
+        };
+
+        card.querySelector('[data-contact-close]').addEventListener('click', dismissHint);
+        card.querySelector('[data-contact-chat]').addEventListener('click', openChat);
+        card.querySelector('[data-contact-callback]').addEventListener('click', function () { showView('form', true); });
+        card.querySelector('[data-contact-back]').addEventListener('click', function () { showView('options', true); });
+        card.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') { dismissHint(); }
+        });
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          // The server decides; this only saves a round trip for an obvious slip.
+          if (phone.value.replace(/\D/g, '').length < 6) {
+            showError('invalid');
+            phone.focus();
+            return;
+          }
+          showError('');
+          submit.disabled = true;
+
+          var data = new FormData(form);
+          data.append('page', window.location.href);
+
+          window.fetch(form.action, { method: 'POST', body: data, credentials: 'omit' }).then(function (response) {
+            submit.disabled = false;
+            if (response.ok) {
+              rememberHint();
+              form.reset();
+              showView('done', true);
+            } else {
+              showError(response.status === 400 ? 'invalid' : 'failed');
+              if (response.status === 400) { phone.focus(); }
+            }
+          }).catch(function () {
+            submit.disabled = false;
+            showError('failed');
+          });
+        });
+      }
     }
   }
 

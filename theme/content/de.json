@@ -609,5 +609,36 @@
   "chat": {
     "hint": "Fragen? Schreiben Sie uns im Chat.",
     "close": "Chat-Hinweis schließen"
+  },
+  "contact_card": {
+    "titles": {
+      "service": "Fragen zu dieser Leistung?",
+      "project": "Planen Sie etwas Ähnliches?"
+    },
+    "chat": "Mit uns chatten",
+    "callback": "Rückruf anfordern",
+    "booking": "Termin vereinbaren",
+    "close": "Schließen",
+    "back": "Zurück",
+    "form": {
+      "title": "Wir rufen Sie zurück",
+      "phone": "Telefonnummer",
+      "name": "Name (optional)",
+      "time": "Wann passt es Ihnen?",
+      "times": {
+        "morning": "Vormittags",
+        "afternoon": "Nachmittags",
+        "any": "Jederzeit"
+      },
+      "submit": "Rückruf anfordern",
+      "privacy": "Wir verwenden Ihre Angaben nur für diesen Rückruf.",
+      "privacy_link": "Datenschutzerklärung",
+      "whatsapp": "oder per WhatsApp",
+      "whatsapp_text": "Hallo, bitte rufen Sie mich zurück.",
+      "invalid": "Bitte geben Sie eine gültige Telefonnummer ein.",
+      "error": "Das hat nicht geklappt. Bitte versuchen Sie es erneut oder rufen Sie uns an.",
+      "done_title": "Vielen Dank",
+      "done": "Wir rufen Sie so bald wie möglich zurück."
+    }
   }
 }

@@ -246,3 +246,154 @@
 @media (prefers-reduced-motion: reduce) {
   .chat-hint { animation: none; }
 }
+
+/* Contact card ---------------------------------------------------------- */
+/*
+  Ways to get in touch on the pages of a service or a project
+  (components/contact-card.twig). On phones above the chat button, over the
+  width of the window; from 48em beside the button, where the chat note was.
+*/
+.contact-card {
+  --contact-card-gap: 0.875rem;
+  --contact-card-above: calc(var(--chat-button-offset) + var(--chat-button-size) + var(--contact-card-gap));
+  position: fixed;
+  z-index: 90; /* below the header and its menu */
+  bottom: var(--contact-card-above);
+  width: min(22rem, calc(100vw - 2 * var(--chat-button-offset)));
+  max-height: calc(100vh - var(--header-height) - var(--contact-card-above) - var(--contact-card-gap));
+  max-height: calc(100dvh - var(--header-height) - var(--contact-card-above) - var(--contact-card-gap));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-media);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-card);
+  font-size: 1rem;
+  animation: contact-card-in 0.25s ease-out both;
+}
+.contact-card[hidden],
+.contact-card [hidden] { display: none; }
+.contact-card--left { left: var(--chat-button-offset); }
+.contact-card--right { right: var(--chat-button-offset); }
+.contact-card__close {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+.contact-card__close:hover { color: var(--color-text); }
+.contact-card__title {
+  margin: 0 2rem 1rem 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: var(--leading-title);
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+.contact-card__title:focus { outline: none; }
+.contact-card__text { margin: 0; }
+.contact-card__options {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-card__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg-soft);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+.contact-card__option:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.contact-card__option .icon { color: var(--color-primary); }
+.contact-card__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 500;
+  cursor: pointer;
+}
+.contact-card__back:hover { color: var(--color-primary-dark); }
+.contact-card__form { display: grid; gap: 0.875rem; }
+.contact-card__field { display: grid; gap: 0.25rem; margin: 0; }
+.contact-card__field label,
+.contact-card__times legend { font-size: var(--text-small); font-weight: 500; }
+.contact-card__field input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem; /* below 16px, iOS zooms into the field */
+}
+.contact-card__field input[aria-invalid="true"] { border-color: var(--color-error); }
+.contact-card__times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.contact-card__times legend { margin-bottom: 0.25rem; padding: 0; }
+.contact-card__time { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2rem; cursor: pointer; }
+.contact-card__time input { width: 1.125rem; height: 1.125rem; margin: 0; accent-color: var(--color-primary); }
+/* Field only bots fill in */
+.contact-card__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-card__error { margin: 0; color: var(--color-error); font-size: var(--text-small); font-weight: 500; }
+.contact-card__submit { width: 100%; min-height: 3rem; font-family: inherit; cursor: pointer; }
+.contact-card__submit[disabled] { opacity: 0.6; cursor: default; }
+.contact-card__note { margin: 0; font-size: var(--text-small); line-height: 1.4; color: var(--color-ink); }
+.contact-card__note a { text-decoration: underline; }
+@keyframes contact-card-in {
+  from { opacity: 0; translate: 0 0.5rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (min-width: 48em) {
+  .contact-card {
+    bottom: var(--chat-button-offset);
+    max-height: calc(100vh - var(--header-height) - var(--chat-button-offset) - var(--contact-card-gap));
+    max-height: calc(100dvh - var(--header-height) - var(--chat-button-offset) - var(--contact-card-gap));
+  }
+  .contact-card--left { left: var(--contact-card-above); }
+  .contact-card--right { right: var(--contact-card-above); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-card { animation: none; }
+}

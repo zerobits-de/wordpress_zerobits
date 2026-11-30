@@ -11,6 +11,7 @@ namespace ZB\Theme\Routing;
 
 use ZB\Theme\Content\Store;
 use ZB\Theme\Functions\BlogLanguage;
+use ZB\Theme\Functions\CallbackRequests;
 use ZB\Theme\Functions\Router;
 use ZB\Theme\I18n\Languages;
 use WP_Post;
@@ -203,6 +204,14 @@ final class Urls {
 	 */
 	public static function legal_slug( string $lang, string $key ): string {
 		return sanitize_title( Store::text( $lang, 'legal.' . $key . '.slug' ) );
+	}
+
+	/**
+	 * REST address the callback form of the contact card posts to
+	 * (Functions\CallbackRequests).
+	 */
+	public static function callback_endpoint(): string {
+		return rest_url( CallbackRequests::REST_NAMESPACE . CallbackRequests::REST_ROUTE );
 	}
 
 	/**

@@ -11,6 +11,7 @@ namespace ZB\Theme;
 
 use ZB\Theme\Functions\Assets;
 use ZB\Theme\Functions\BlogLanguage;
+use ZB\Theme\Functions\CallbackRequests;
 use ZB\Theme\Functions\Context;
 use ZB\Theme\Functions\Router;
 use ZB\Theme\Functions\Security;
@@ -60,6 +61,7 @@ final class Theme {
 		TwigExtensions::class,
 		Seo::class,
 		Security::class,
+		CallbackRequests::class,
 	);
 
 	/**
