@@ -113,8 +113,9 @@ widget is configured in `chat` (`url`, `token`, `position` of a Chatwoot instanc
 switch it off. It is described in the privacy policy (`content/legal/*/privacy.html`). The note
 beside the chat button, shown on reaching the team section, is the text `chat.hint`.
 
-On the page of a service or a project the note reads `contact_card.titles.service` or
-`contact_card.titles.project` and opens the contact card: chat (`contact_card.chat`), a callback
+On the page of a service or a project and on a blog article (there on reaching the end of the
+text) the note reads `contact_card.titles.service`, `.project` or `.post` and opens the contact
+card: chat (`contact_card.chat`), a callback
 request (`contact_card.callback`, the form and its messages under `contact_card.form`) and the
 booking link (`contact_card.booking`, `site.json` › `contact.booking_url`). Callback requests are
 sent to the administration email address (wp-admin › Settings › General, not the public

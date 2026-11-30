@@ -1,6 +1,9 @@
 {% extends 'base.twig' %}
 
-{# One article (PostController): text on the left, author box on the right. #}
+{#
+  One article (PostController): text on the left, author box on the right. Reaching the end
+  of the text shows the note beside the chat button (components/chat-hint.twig).
+#}
 
 {% block content %}
   <div class="section section--soft article-page">
@@ -11,6 +14,7 @@
           {% include 'components/image.twig' with { image: article.image, size: 'zb-wide', sizes: '(min-width: 64em) 820px, 100vw', loading: 'eager', fetchpriority: 'high', class: 'article__image' } only %}
         {% endif %}
         <div class="prose article__content">{{ article.content }}</div>
+        <div data-chat-hint-trigger aria-hidden="true"></div>
       </article>
 
       <aside class="author" aria-label="{{ t.blog.author.label|e('html_attr') }}">

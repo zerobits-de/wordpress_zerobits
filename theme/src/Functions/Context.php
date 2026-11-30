@@ -30,7 +30,7 @@ use ZB\Theme\Routing\Urls;
  * - legal_links [{title, url}]
  * - chat        {url, token, position, locale}, empty when the chat widget is off
  * - contact_card {title, lang, endpoint, booking_url, privacy_url, whatsapp_url} on service and
- *                project pages, empty elsewhere and when the chat widget is off
+ *                project pages and blog articles, empty elsewhere and when the chat widget is off
  * - body_classes  route-based classes
  */
 final class Context implements Registrable {
@@ -114,7 +114,7 @@ final class Context implements Registrable {
 
 	/**
 	 * Contact card beside the chat button (views/components/contact-card.twig): on
-	 * the page of a service or a project the chat note opens it instead of the chat.
+	 * the page of a service, a project or a blog article the chat note opens it instead of the chat.
 	 *
 	 * @param string                $lang  Language code.
 	 * @param string                $route Current route.
@@ -123,7 +123,7 @@ final class Context implements Registrable {
 	 * @return array<string, string>
 	 */
 	private function contact_card( string $lang, string $route, array $chat, array $brand ): array {
-		if ( array() === $chat || ! in_array( $route, array( Request::SERVICE, Request::PROJECT ), true ) ) {
+		if ( array() === $chat || ! in_array( $route, array( Request::SERVICE, Request::PROJECT, Request::POST ), true ) ) {
 			return array();
 		}
 
