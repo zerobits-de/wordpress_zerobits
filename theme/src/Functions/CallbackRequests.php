@@ -17,7 +17,8 @@ use WP_REST_Request;
 use WP_REST_Response;
 
 /**
- * The contact card on the service and project pages (views/components/contact-card.twig)
+ * The contact card on the service and project pages and on blog articles
+ * (views/components/contact-card.twig)
  * has a short form "Request a callback". main.js posts it to the REST route
  * `zb/v1/callback`. A request is
  *

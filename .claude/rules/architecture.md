@@ -56,7 +56,7 @@ Articles of the former site start with their own `<h1>` and a copy of the featur
 | `Assets` | ordered CSS files, deferred `main.js`, font preload, favicon, chat settings |
 | `BlogLanguage` | `zb_language` taxonomy, default term, one language per article |
 | `Router` | rewrite rules (flushed automatically when they change), main query, redirects, controller choice, post permalinks |
-| `Context` | `t`, `brand`, `navigation`, `languages` (switch), `legal_links`, `request`, `contact_card` (service and project pages) |
+| `Context` | `t`, `brand`, `navigation`, `languages` (switch), `legal_links`, `request`, `contact_card` (service and project pages, blog articles) |
 | `TwigExtensions` | `asset()`, `icon()`, `fill` filter for `{n}` placeholders |
 | `Seo` | `<html lang>`, titles, description, canonical, hreflang, Open Graph, Organization JSON-LD |
 | `Security` | removes generator and emoji script, disables XML-RPC, generic login errors |

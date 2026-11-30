@@ -7,8 +7,9 @@
  *  4. Language switch remembers the chosen language and keeps the scroll position on
  *     pages that exist in both languages
  *  5. Chat widget (window.zbChat, set by Functions\Assets from content/site.json), the
- *     note beside its button, shown on reaching the team section, and on the pages of a
- *     service or a project the contact card with the callback form
+ *     note beside its button, shown on reaching the team section or the end of a blog
+ *     article, and on the pages of a service, a project or an article the contact card
+ *     with the callback form
  *  6. Services on the homepage: shows the illustration of the service in view
  *  7. Navigation: marks the link of the section in view
  *
@@ -238,13 +239,13 @@
     };
     if (doc.readyState === 'complete') { whenIdle(); } else { window.addEventListener('load', whenIdle, { once: true }); }
 
-    // Note beside the chat button, shown once the visitor reaches the team section
-    // and the chat button is there. Opening the chat or the cross dismisses it for
-    // the rest of the session.
+    // Note beside the chat button, shown once the visitor reaches the team section (on a
+    // blog article: the end of its text) and the chat button is there. Opening the chat
+    // or the cross dismisses it for the rest of the session.
     //
-    // On the pages of a service or a project the note comes with the contact card
-    // (chat, callback request, booking a call). On phones a tap on the note opens
-    // the card; from 48em the card is shown in place of the note.
+    // On the pages of a service, a project or a blog article the note comes with the
+    // contact card (chat, callback request, booking a call). On phones a tap on the note
+    // opens the card; from 48em the card is shown in place of the note.
     var hint = doc.querySelector('[data-chat-hint]');
     var hintTrigger = doc.querySelector('[data-chat-hint-trigger]');
     var card = doc.querySelector('[data-contact-card]');

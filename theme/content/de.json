@@ -613,7 +613,8 @@
   "contact_card": {
     "titles": {
       "service": "Fragen zu dieser Leistung?",
-      "project": "Planen Sie etwas Ähnliches?"
+      "project": "Planen Sie etwas Ähnliches?",
+      "post": "Fragen zu diesem Thema?"
     },
     "chat": "Mit uns chatten",
     "callback": "Rückruf anfordern",
