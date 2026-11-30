@@ -149,7 +149,6 @@
   "portfolio": [
     {
       "id": "foo-kaz",
-      "url": "https://foo-kaz.com",
       "format": "portrait",
       "images": [
         "images/portfolio/foo-kaz-1.webp",
