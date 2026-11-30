@@ -5,6 +5,7 @@
 #   make install   # complete the WordPress installation (+ two sample articles)
 #
 # WordPress: http://localhost:${WORDPRESS_PORT:-8093}
+# Mail sent by WordPress: http://localhost:${MAILPIT_PORT:-8027} (caught by Mailpit, nothing leaves the machine)
 # The theme directory (./theme) is bind-mounted into the container, so edits
 # are visible on the next browser refresh.
 
@@ -53,6 +54,10 @@ services:
         define( 'DISALLOW_FILE_EDIT', true );
         define( 'WP_HOME', 'http://localhost:${WORDPRESS_PORT:-8093}' );
         define( 'WP_SITEURL', 'http://localhost:${WORDPRESS_PORT:-8093}' );
+        define( 'ZB_SMTP_HOST', 'mailpit' );
+        define( 'ZB_SMTP_PORT', 1025 );
+        define( 'ZB_SMTP_SECURE', '' );
+        define( 'ZB_SMTP_FROM', 'website@zerobits.test' );
       # Consumed by bin/wp-install.sh (make install)
       WORDPRESS_PORT: ${WORDPRESS_PORT:-8093}
       WORDPRESS_SITE_TITLE: ${WORDPRESS_SITE_TITLE:-Zerobits}
@@ -65,6 +70,14 @@ services:
       - ./theme:/var/www/html/wp-content/themes/zb-theme
       - ./bin:/opt/zb/bin:ro
       - ./seed:/opt/zb/seed:ro
+
+  # Catches every mail WordPress sends (theme/src/Functions/Mail.php) and shows it in a web inbox.
+  mailpit:
+    image: axllent/mailpit:v1.21
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_PORT:-8027}:8025"
+    # No SMTP port on the host: only WordPress, inside the Docker network, sends to it.
 
 volumes:
   db_data:
