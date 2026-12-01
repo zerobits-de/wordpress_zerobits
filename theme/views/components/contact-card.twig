@@ -1,8 +1,8 @@
 {#
   Contact card beside the chat button, on the pages of a service or a project and on blog articles: three ways
-  to get in touch (chat, callback request, booking a call). Hidden until main.js shows it:
-  on phones after a tap on the chat note (components/chat-hint.twig), from 48em instead of
-  the note. "Request a callback" swaps the options for a short form, which main.js posts to
+  to get in touch (chat, callback request, booking a call). Hidden until main.js shows it in
+  place of the chat note (components/chat-hint.twig); closing it brings back the note, and
+  a tap on the note opens the card again. "Request a callback" swaps the options for a short form, which main.js posts to
   card.endpoint (Functions\CallbackRequests); the field "website" is a trap for bots.
   Params: card (Functions\Context::contact_card()), texts (t.contact_card),
           position ("left" | "right"), external_label
