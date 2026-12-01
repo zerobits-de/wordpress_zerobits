@@ -244,25 +244,33 @@
     // or the cross dismisses it for the rest of the session.
     //
     // On the pages of a service, a project or a blog article the note comes with the
-    // contact card (chat, callback request, booking a call). On phones a tap on the note
-    // opens the card; from 48em the card is shown in place of the note.
+    // contact card (chat, callback request, booking a call), which is shown in its place.
+    // Closing the card brings back the note, which has no cross there; a tap on it opens
+    // the card again. Later pages of the session then start with the note.
     var hint = doc.querySelector('[data-chat-hint]');
     var hintTrigger = doc.querySelector('[data-chat-hint-trigger]');
     var card = doc.querySelector('[data-contact-card]');
+    // Session state: '1' when the visitor opened the chat or sent a callback request
+    // (nothing is shown any more), 'note' when the visitor closed the contact card.
     var hintKey = 'zb-chat-hint';
-    var hintDone = false;
-    try { hintDone = window.sessionStorage.getItem(hintKey) === '1'; } catch (e) { /* storage blocked */ }
+    var hintState = '';
+    try { hintState = window.sessionStorage.getItem(hintKey) || ''; } catch (e) { /* storage blocked */ }
+    var hintDone = hintState === '1';
 
     if (hint && hintTrigger && !hintDone && 'IntersectionObserver' in window) {
       var chatReady = false;
       var hintReached = false;
       var hintShown = false;
       var hintOpen = hint.querySelector('[data-chat-hint-open]');
-      var wide = window.matchMedia('(min-width: 48em)');
+      var hintClose = hint.querySelector('[data-chat-hint-close]');
 
+      var storeHint = function (value) {
+        hintState = value;
+        try { window.sessionStorage.setItem(hintKey, value); } catch (e) { /* storage blocked */ }
+      };
       var rememberHint = function () {
         hintDone = true;
-        try { window.sessionStorage.setItem(hintKey, '1'); } catch (e) { /* storage blocked */ }
+        storeHint('1');
       };
       var dismissHint = function () {
         rememberHint();
@@ -287,11 +295,20 @@
         hintOpen.setAttribute('aria-expanded', 'true');
         showView('options', focus);
       };
+      // The note takes the place of the closed card; after a sent request nothing is left.
+      var closeCard = function () {
+        if (hintDone) { dismissHint(); return; }
+        storeHint('note');
+        card.hidden = true;
+        hint.hidden = false;
+        hintOpen.setAttribute('aria-expanded', 'false');
+        hintOpen.focus();
+      };
       var showHint = function () {
         if (!chatReady || !hintReached || hintDone || hintShown) { return; }
         hintShown = true;
         // Shown unasked, so the focus stays where the visitor is.
-        if (card && wide.matches) { openCard(false); } else { hint.hidden = false; }
+        if (card && hintState !== 'note') { openCard(false); } else { hint.hidden = false; }
       };
 
       var hintObserver = new IntersectionObserver(function (entries) {
@@ -308,7 +325,7 @@
       doc.addEventListener('click', function (event) {
         if (event.target.closest && event.target.closest('.woot-widget-bubble')) { dismissHint(); }
       });
-      hint.querySelector('[data-chat-hint-close]').addEventListener('click', dismissHint);
+      if (hintClose) { hintClose.addEventListener('click', dismissHint); }
       hintOpen.addEventListener('click', function () {
         if (card) { openCard(true); } else { openChat(); }
       });
@@ -325,12 +342,12 @@
           if (kind === 'invalid') { phone.setAttribute('aria-invalid', 'true'); } else { phone.removeAttribute('aria-invalid'); }
         };
 
-        card.querySelector('[data-contact-close]').addEventListener('click', dismissHint);
+        card.querySelector('[data-contact-close]').addEventListener('click', closeCard);
         card.querySelector('[data-contact-chat]').addEventListener('click', openChat);
         card.querySelector('[data-contact-callback]').addEventListener('click', function () { showView('form', true); });
         card.querySelector('[data-contact-back]').addEventListener('click', function () { showView('options', true); });
         card.addEventListener('keydown', function (event) {
-          if (event.key === 'Escape') { dismissHint(); }
+          if (event.key === 'Escape') { closeCard(); }
         });
 
         form.addEventListener('submit', function (event) {
