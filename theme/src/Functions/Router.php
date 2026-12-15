@@ -316,6 +316,11 @@ final class Router implements Registrable {
 	 * content under a second address.
 	 */
 	public function redirect(): void {
+		// WordPress answers these itself, after this hook.
+		if ( is_robots() || is_favicon() || '' !== (string) get_query_var( 'sitemap' ) || '' !== (string) get_query_var( 'sitemap-stylesheet' ) ) {
+			return;
+		}
+
 		$request = Request::current();
 
 		if ( Request::POST === $request->route ) {
@@ -332,6 +337,12 @@ final class Router implements Registrable {
 		if ( is_category() || is_tag() || is_author() || is_date() || is_search() ) {
 			wp_safe_redirect( Urls::blog( Languages::default() ), 301 );
 			exit;
+		}
+
+		// The feeds of the site; WordPress prints them after this hook. A feed below
+		// another address (/no-such-page/feed/) does not exist.
+		if ( is_feed() && ! is_404() && '' === (string) get_query_var( 'name' ) && '' === (string) get_query_var( 'pagename' ) && '' === (string) get_query_var( 'attachment' ) ) {
+			return;
 		}
 
 		// The services, the portfolio and the Odoo partner page are sections now.
