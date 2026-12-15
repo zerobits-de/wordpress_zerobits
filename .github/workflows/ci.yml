@@ -171,6 +171,17 @@ jobs:
           check $B/de/impressum/    200 'class="section page-text'
           check $B/de/datenschutz/  200 'class="section page-text'
           check $B/no-such-page-xyz/ 404 'class="not-found'
+          check $B/robots.txt       200 "Sitemap: $B/wp-sitemap.xml"
+          check $B/feed/            200 '<rss'
+          feed=$(curl -s -o /dev/null -w '%{http_code}' $B/no-such-page-xyz/feed/)
+          [ "$feed" = "404" ] || { echo "FAIL /no-such-page-xyz/feed/ -> HTTP $feed"; exit 1; }
+          # The sitemap lists every page of the theme in both languages.
+          check $B/wp-sitemap.xml   200 "<loc>$B/wp-sitemap-site-1.xml</loc>"
+          for path in / /services/automation/ /portfolio/foo-kaz/ /about-us/ /blog/ /impress/ /privacy-policy/ \
+            /de/ /de/services/automatisierung/ /de/portfolio/linguu/ /de/ueber-uns/ /de/blog/ /de/impressum/ /de/datenschutz/; do
+            check $B/wp-sitemap-site-1.xml 200 "<loc>$B$path</loc>"
+          done
+          check $B/wp-sitemap-users-1.xml 404 'class="not-found'
           # The homepage follows the browser's language; the language switch (cookie) wins.
           negotiate() {
             local got

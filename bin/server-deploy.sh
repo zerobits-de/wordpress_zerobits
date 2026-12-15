@@ -36,6 +36,9 @@ ROUTES="
 /de/impressum/ 200
 /privacy-policy/ 200
 /de/datenschutz/ 200
+/robots.txt 200
+/wp-sitemap.xml 200
+/feed/ 200
 /no-such-page-xyz/ 404
 "
 

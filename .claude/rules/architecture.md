@@ -59,6 +59,7 @@ Articles of the former site start with their own `<h1>` and a copy of the featur
 | `Context` | `t`, `brand`, `navigation`, `languages` (switch), `legal_links`, `request`, `contact_card` (service and project pages, blog articles) |
 | `TwigExtensions` | `asset()`, `icon()`, `fill` filter for `{n}` placeholders |
 | `Seo` | `<html lang>`, titles, description, canonical, hreflang, Open Graph, Organization JSON-LD |
+| `Sitemap` | `/wp-sitemap.xml`: the theme's pages in every language and the blog articles, without WordPress' lists of pages, authors and categories (add new routes to `Sitemap::entries()`) |
 | `Security` | removes generator and emoji script, disables XML-RPC, generic login errors |
 | `Mail` | sends the mail of WordPress through the SMTP server named in `wp-config.php` (`ZB_SMTP_*`), unchanged without them |
 | `CallbackRequests` | REST route `zb/v1/callback` for the form of the contact card: stores a request as a private `zb_callback` post (wp-admin, administrators only), sends it by e-mail to the administration email address, deletes it after 90 days; trap field and a limit per hour and IP address |

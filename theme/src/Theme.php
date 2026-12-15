@@ -17,6 +17,7 @@ use ZB\Theme\Functions\Mail;
 use ZB\Theme\Functions\Router;
 use ZB\Theme\Functions\Security;
 use ZB\Theme\Functions\Seo;
+use ZB\Theme\Functions\Sitemap;
 use ZB\Theme\Functions\ThemeSupport;
 use ZB\Theme\Functions\TwigExtensions;
 use Timber\Timber;
@@ -61,6 +62,7 @@ final class Theme {
 		Context::class,
 		TwigExtensions::class,
 		Seo::class,
+		Sitemap::class,
 		Security::class,
 		Mail::class,
 		CallbackRequests::class,
